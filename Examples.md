@@ -1,0 +1,8 @@
+These pages are a collection of tips and instructions specific to common MDM vendors and deployment tools.
+
+**NOTE**: The information on these pages is **community supported**, and may be incomplete or contain errors. Corrections/additions are appreciated!
+
+- [[Jamf]]
+- [[Munki]]
+
+If you administer another MDM, please feel free to [add a page](https://github.com/munki/munki/wiki/_new) and link it above. As a guideline, each page should minimally include information on initial deployment, authorization database maintenance, and removal.
