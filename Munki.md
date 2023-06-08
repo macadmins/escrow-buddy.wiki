@@ -275,4 +275,4 @@ After you deploy this manifest, it's a good idea to monitor the [Munki logs](htt
 
 ### Icon
 
-An 350px square icon has been provided [here](TODO), which you can copy to your Munki repo as `icons/Escrow Buddy.png` for use in Managed Software Center.
+An 350px square icon has been provided [here](https://github.com/macadmins/escrow-buddy/blob/main/images/escrow_buddy_icon_350px.png), which you can copy to your Munki repo as `icons/Escrow Buddy.png` for use in Managed Software Center.
