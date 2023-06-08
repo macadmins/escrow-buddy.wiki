@@ -1,4 +1,4 @@
-If Escrow Buddy is not working as expected for you, here are some items to consider before reaching out for [support](#support).
+If Escrow Buddy is not working as expected for you, here are some items to consider before reaching out for help. Also check our [[FAQ]] page for some useful tips, including how to retrieve Escrow Buddy [logs](https://github.com/macadmins/escrow-buddy/wiki/FAQ#how-do-i-view-escrow-buddys-logs).
 
 ### Is the plugin properly installed and configured?
 
@@ -91,3 +91,14 @@ Check to ensure your Mac is still in communication with your MDM. Good indicator
 - **System Settings > Privacy & Security > Profiles** shows the expected profiles
 - Commands and profile installations/removals from your MDM server are not stuck in "pending" state
 - Running `log stream --predicate 'process="mdmclient"'` while initiating a push command from MDM shows some output
+
+### I've read all of the above and I'm still having a problem. How can I get help?
+
+If you're encountering issues not addressed above or on our [[FAQ]] page, please search our [issues](https://github.com/macadmins/escrow-buddy/issues) (both open and closed) to see whether your issue has already been addressed there. If not, you can [open an issue](https://github.com/macadmins/escrow-buddy/issues/new?assignees=&labels=&projects=&template=default.md).
+
+For a faster and more focused response, be sure to provide the following in your issue:
+
+- Log output (see [wiki](https://github.com/macadmins/escrow-buddy/wiki/FAQ#how-do-i-view-escrow-buddys-logs) for information on retrieving logs)
+- macOS version you're deploying to
+- MDM (name and version) you're using
+- What troubleshooting steps you've already taken
