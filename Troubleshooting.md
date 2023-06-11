@@ -92,6 +92,10 @@ Check to ensure your Mac is still in communication with your MDM. Good indicator
 - Commands and profile installations/removals from your MDM server are not stuck in "pending" state
 - Running `log stream --predicate 'process="mdmclient"'` while initiating a push command from MDM shows some output
 
+### Are users being blocked from logging in?
+
+See the [[Recovery]] page.
+
 ### I've read all of the above and I'm still having a problem. How can I get help?
 
 If you're encountering issues not addressed above or on our [[FAQ]] page, please search our [issues](https://github.com/macadmins/escrow-buddy/issues) (both open and closed) to see whether your issue has already been addressed there. If not, you can [open an issue](https://github.com/macadmins/escrow-buddy/issues/new?assignees=&labels=&projects=&template=default.md).
