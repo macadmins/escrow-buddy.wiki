@@ -5,9 +5,11 @@ This page contains common questions relating to aspects of Escrow Buddy usage.
     - [What happens to the old recovery keys I have stored elsewhere?](#what-happens-to-the-old-recovery-keys-i-have-stored-elsewhere)
     - [What if a user wants to have a copy of their own key?](#what-if-a-user-wants-to-have-a-copy-of-their-own-key)
     - [Is there any harm in leaving Escrow Buddy installed after the FileVault key has been escrowed successfully?](#is-there-any-harm-in-leaving-escrow-buddy-installed-after-the-filevault-key-has-been-escrowed-successfully)
+    - [Why do I need to set the `GenerateNewKey` preference? Should I bundle it with the install itself?](#why-do-i-need-to-set-the-generatenewkey-preference-should-i-bundle-it-with-the-install-itself)
 - [Advanced usage](#advanced-usage)
     - [How do I view Escrow Buddy's logs?](#how-do-i-view-escrow-buddys-logs)
     - [After a macOS update/upgrade, Escrow Buddy is no longer in the authorization database. Why?](#after-a-macos-updateupgrade-escrow-buddy-is-no-longer-in-the-authorization-database-why)
+    - [Will Escrow Buddy automatically update on my managed Macs when new versions are available?](#will-escrow-buddy-automatically-update-on-my-managed-macs-when-new-versions-are-available)
 - [MDMs and other tools](#mdms-and-other-tools)
     - [Does Escrow Buddy work with any MDM?](#does-escrow-buddy-work-with-any-mdm)
     - [Does Escrow Buddy support escrowing keys to a Crypt Server or non-MDM location?](#does-escrow-buddy-support-escrowing-keys-to-a-crypt-server-or-non-mdm-location)
@@ -36,6 +38,14 @@ Power users can use the fdesetup binary to generate a new key visible to them, w
 
 No, although you may want to be proactive about testing new releases of macOS to ensure Escrow Buddy (and any other authorization plugins you use) continues working as expected.
 
+### Why do I need to set the `GenerateNewKey` preference? Should I bundle it with the install itself?
+
+MDM administrators may want to deploy Escrow Buddy to managed Macs that already have valid FileVault keys escrowed. In this situation, it would be undesirable and unnecessary to generate and escrow a new key.
+
+Additionally, some Macs may need a FileVault key generated and escrowed at multiple times in its lifecycle. Installing Escrow Buddy each time would be unnecessary, if it was already previously installed and working.
+
+Therefore, we recommend keeping the Escrow Buddy _install_ logic separate from (but parallel to) the `GenerateNewKey` _configuration_ action. See the [[Examples]] section for tips on doing this in specific MDMs.
+
 ---
 
 ## Advanced usage
@@ -63,6 +73,10 @@ Once you've tested and are confident that Escrow Buddy works with the versions o
     /Library/Security/SecurityAgentPlugins/Escrow\ Buddy.bundle/Contents/Resources/AuthDBSetup.sh
 
 Tips for configuring this on various MDMs can be found in the [[Examples]] wiki page.
+
+### Will Escrow Buddy automatically update on my managed Macs when new versions are available?
+
+No. You'll need to download, test, and deploy new versions. Consider using [these AutoPkg recipes](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/) to streamline this process.
 
 ---
 
