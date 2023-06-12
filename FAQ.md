@@ -10,10 +10,12 @@ This page contains common questions relating to aspects of Escrow Buddy usage.
     - [How do I view Escrow Buddy's logs?](#how-do-i-view-escrow-buddys-logs)
     - [After a macOS update/upgrade, Escrow Buddy is no longer in the authorization database. Why?](#after-a-macos-updateupgrade-escrow-buddy-is-no-longer-in-the-authorization-database-why)
     - [Will Escrow Buddy automatically update on my managed Macs when new versions are available?](#will-escrow-buddy-automatically-update-on-my-managed-macs-when-new-versions-are-available)
+    - [Can I use Escrow Buddy to change from institutional to personal recovery keys?](#can-i-use-escrow-buddy-to-change-from-institutional-to-personal-recovery-keys)
 - [MDMs and other tools](#mdms-and-other-tools)
     - [Does Escrow Buddy work with any MDM?](#does-escrow-buddy-work-with-any-mdm)
     - [Does Escrow Buddy support escrowing keys to a Crypt Server or non-MDM location?](#does-escrow-buddy-support-escrowing-keys-to-a-crypt-server-or-non-mdm-location)
     - [Can I use the standalone Crypt agent in place of Escrow Buddy?](#can-i-use-the-standalone-crypt-agent-in-place-of-escrow-buddy)
+    - [Does Escrow Buddy work with other authorization plugins like Jamf Connect?](#does-escrow-buddy-work-with-other-authorization-plugins-like-jamf-connect)
     - [What if my MDM cannot run scripts or install packages?](#what-if-my-mdm-cannot-run-scripts-or-install-packages)
 
 ---
@@ -78,6 +80,10 @@ Tips for configuring this on various MDMs can be found in the [[Examples]] wiki 
 
 No. You'll need to download, test, and deploy new versions. Consider using [these AutoPkg recipes](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/) to streamline this process.
 
+### Can I use Escrow Buddy to change from institutional to personal recovery keys?
+
+Yes! Since Apple [no longer recommends](https://support.apple.com/guide/deployment/manage-filevault-with-mdm-dep0a2cb7686/1/web/1.0) institutional recovery keys (IRK), administrators can use Escrow Buddy as a means to switch those Macs to use personal recovery keys (PRK) instead. Follow the [[Deployment]] steps and set `GenerateNewKey` to true on Macs with IRKs, and a new PRK will be generated and escrowed at next login.
+
 ---
 
 ## MDMs and other tools
@@ -99,6 +105,10 @@ No. If you're using Crypt, you're already benefitting from automatic key remedia
 Yes! If you're considering implementing Crypt in the future and want to get a head start on its deployment, the Crypt agent includes Escrow Buddy's key remediation feature, along with numerous other features like FileVault enablement and key rotation after usage.
 
 Escrow Buddy is meant for organizations who only want the basic feature of remediating missing recovery keys at the login window, without the codebase and documentation associated with other features of Crypt.
+
+### Does Escrow Buddy work with other authorization plugins like Jamf Connect?
+
+Yes! Escrow Buddy should be able to coexist with most other authorization plugins, as long as those plugins don't also generate/rotate FileVault recovery keys (which as of version 2.24.0, Jamf Connect does not).
 
 ### What if my MDM cannot run scripts or install packages?
 
