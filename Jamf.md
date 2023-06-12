@@ -36,7 +36,7 @@ This smart group dynamically collects Macs that need a new FileVault recovery ke
 
 - **Criteria**:
     - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
-    - `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
+    - `[and]` &nbsp; `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
     - `[and]` &nbsp; `[FileVault 2 Partition Encryption State]` &nbsp; `[is]` &nbsp; `[Encrypted]`
     - `[and]` &nbsp; `[FileVault 2 Individual Key Validation]` &nbsp; `[is not]` &nbsp; `[Valid]`
 
@@ -71,6 +71,8 @@ To resolve this with Jamf, you can use the following:
 
 ### Extension attribute: Escrow Buddy authdb status
 
+This extension attribute determines whether Escrow Buddy is correctly configured in the macOS authorization database.
+
 ```sh
 #!/bin/bash
 
@@ -84,17 +86,22 @@ fi
 
 ### Smart Group: Escrow Buddy installed but not in authorization database
 
+This smart group dynamically collects Macs that need Escrow Buddy re-added to the authorization database.
+
 - **Criteria**:
     - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
-    - `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
-    - `[and]` &nbsp; `[FileVault 2 Partition Encryption State]` &nbsp; `[is]` &nbsp; `[Encrypted]`
-    - `[and]` &nbsp; `[FileVault 2 Individual Key Validation]` &nbsp; `[is not]` &nbsp; `[Valid]`
+    - `[and]` &nbsp; `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
+    - `[and]` &nbsp; `[Packages Installed By Installer.app/SWU	]` &nbsp; `[has]` &nbsp; `[com.netflix.Escrow-Buddy]`
+    - `[and]` &nbsp; `[Escrow Buddy authdb status]` &nbsp; `[is]` &nbsp; `[Not Configured]`
 
 ### Policy: Reconfigure Escrow Buddy in authorization database
 
+This policy reinstalls Escrow Buddy, which includes reconfiguration of the authorization database.
+
 - **Package**: Latest Escrow Buddy package downloaded from [this page](https://github.com/macadmins/escrow-buddy/releases/latest)
-- **Scope**: [Active Macs without a valid FileVault key](#smart-group-active-macs-without-a-valid-filevault-key) smart group (see above)
-- **Frequency**: Once per computer
+- **Scope**: [Escrow Buddy installed but not in authorization database](#smart-group-escrow-buddy-installed-but-not-in-authorization-database) smart group (see above)
+- **Frequency**: Once per week
+    - (Assumption: you have a daily or weekly policy that updates inventory)
 - **Trigger**: Check-in
 
 ## Removal
@@ -156,7 +163,8 @@ For tracking progress towards successful escrow of your whole fleet's FileVault 
 
 - **Criteria**:
     - `[Managed]` &nbsp; `[is]` &nbsp; `[Managed]`
-    - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
+    - `[and]` &nbsp; `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
+    - `[and]` &nbsp; `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
     - `[and]` &nbsp; `[FileVault 2 Partition Encryption State]` &nbsp; `[is]` &nbsp; `[Encrypted]`
     - `[and]` &nbsp; `[FileVault 2 Individual Key Validation]` &nbsp; `[is]` &nbsp; `[Valid]`
 
@@ -164,7 +172,8 @@ For tracking progress towards successful escrow of your whole fleet's FileVault 
 
 - **Criteria**:
     - `[Managed]` &nbsp; `[is]` &nbsp; `[Managed]`
-    - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
+    - `[and]` &nbsp; `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
+    - `[and]` &nbsp; `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
     - `[and]` &nbsp; `[FileVault 2 Partition Encryption State]` &nbsp; `[is]` &nbsp; `[Encrypted]`
     - `[and]` &nbsp; `[FileVault 2 Individual Key Validation]` &nbsp; `[is not]` &nbsp; `[Valid]`
 
