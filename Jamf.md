@@ -4,6 +4,7 @@
     - [Smart Group: Active Macs without a valid FileVault key](#smart-group-active-macs-without-a-valid-filevault-key)
     - [Policy: Install Escrow Buddy on Macs without a valid FileVault key](#policy-install-escrow-buddy-on-macs-without-a-valid-filevault-key)
     - [Policy: Configure Escrow Buddy to regenerate FileVault key at next login](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login)
+    - [Profile: FileVault Escrow](#profile-filevault-escrow)
 - [Authorization database maintenance](#authorization-database-maintenance)
     - [Extension attribute: Escrow Buddy authdb status](#extension-attribute-escrow-buddy-authdb-status)
     - [Smart Group: Escrow Buddy installed but not in authorization database](#smart-group-escrow-buddy-installed-but-not-in-authorization-database)
@@ -22,6 +23,8 @@ For initial deployment of Escrow Buddy, Jamf administrators can follow this temp
 
 ### Smart Group: Active Macs without a valid FileVault key
 
+This smart group dynamically collects Macs that need a new FileVault recovery key generated and escrowed.
+
 - **Criteria**:
     - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
     - `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
@@ -30,12 +33,16 @@ For initial deployment of Escrow Buddy, Jamf administrators can follow this temp
 
 ### Policy: Install Escrow Buddy on Macs without a valid FileVault key
 
+This policy installs Escrow Buddy.
+
 - **Package**: Latest Escrow Buddy package downloaded from [this page](https://github.com/macadmins/escrow-buddy/releases/latest)
 - **Scope**: [Active Macs without a valid FileVault key](#smart-group-active-macs-without-a-valid-filevault-key) smart group (see above)
 - **Frequency**: Once per computer
 - **Trigger**: Check-in
 
 ### Policy: Configure Escrow Buddy to regenerate FileVault key at next login
+
+This policy configures the preference setting that tells Escrow Buddy to regenerate a new key upon next login (repeatedly, if the Mac stays within scope).
 
 - **Files and Processes**: Execute command:
     ```
@@ -46,6 +53,14 @@ For initial deployment of Escrow Buddy, Jamf administrators can follow this temp
 - **Frequency**: Weekly
     - (Assumption: you have a daily or weekly policy that updates inventory)
 - **Trigger**: Check-in
+
+### Profile: FileVault Escrow
+
+This profile ensures all new FileVault keys are escrowed to Jamf at next inventory update.
+
+- **Security & Privacy** > **FileVault** > **Escrow Personal Recovery Key**:
+    - **Encryption Method**: Automatic
+    - **Escrow Location Description**: (Your Company Name)
 
 ## Authorization database maintenance
 
@@ -80,7 +95,6 @@ fi
 - **Scope**: [Active Macs without a valid FileVault key](#smart-group-active-macs-without-a-valid-filevault-key) smart group (see above)
 - **Frequency**: Once per computer
 - **Trigger**: Check-in
-
 
 ## Removal
 
