@@ -126,7 +126,7 @@ echo "<result>$RESULT</result>"
 
 Jamf users have reported that Macs that previously showed a "valid" FileVault recovery key can occasionally change to "invalid" or "unknown." The reasons for this aren't always clear, but if you set up the [Configure Escrow Buddy to Regenerate FileVault key at next login](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) policy as shown above, with frequency set to Weekly, Jamf will take care of communicating to Escrow Buddy that a new key generation is needed at next login.
 
-If additional metrics are desired, you can replace the one-line `defaults write` command shown above with this script in the policy payload:
+If additional metrics are desired, you can replace the one-line `defaults write` command shown above with this script in the [policy](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) payload:
 
 ```sh
 #!/bin/bash
