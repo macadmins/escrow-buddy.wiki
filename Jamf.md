@@ -1,10 +1,10 @@
 ## Contents <!-- omit in toc -->
 
 - [Deployment](#deployment)
+    - [Profile: FileVault Escrow](#profile-filevault-escrow)
     - [Smart Group: Active Macs without a valid FileVault key](#smart-group-active-macs-without-a-valid-filevault-key)
     - [Policy: Install Escrow Buddy on Macs without a valid FileVault key](#policy-install-escrow-buddy-on-macs-without-a-valid-filevault-key)
     - [Policy: Configure Escrow Buddy to regenerate FileVault key at next login](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login)
-    - [Profile: FileVault Escrow](#profile-filevault-escrow)
 - [Authorization database maintenance](#authorization-database-maintenance)
     - [Extension attribute: Escrow Buddy authdb status](#extension-attribute-escrow-buddy-authdb-status)
     - [Smart Group: Escrow Buddy installed but not in authorization database](#smart-group-escrow-buddy-installed-but-not-in-authorization-database)
@@ -20,6 +20,15 @@
 ## Deployment
 
 For initial deployment of Escrow Buddy, Jamf administrators can follow this template:
+
+### Profile: FileVault Escrow
+
+This profile ensures all new FileVault keys are escrowed to Jamf at next inventory update.
+
+- **Security & Privacy** > **FileVault** > **Escrow Personal Recovery Key**:
+    - **Scope**: All Computers
+    - **Encryption Method**: Automatic
+    - **Escrow Location Description**: (Your Company Name)
 
 ### Smart Group: Active Macs without a valid FileVault key
 
@@ -53,15 +62,6 @@ This policy configures the preference setting that tells Escrow Buddy to regener
 - **Frequency**: Weekly
     - (Assumption: you have a daily or weekly policy that updates inventory)
 - **Trigger**: Check-in
-
-### Profile: FileVault Escrow
-
-This profile ensures all new FileVault keys are escrowed to Jamf at next inventory update.
-
-- **Security & Privacy** > **FileVault** > **Escrow Personal Recovery Key**:
-    - **Scope**: All Computers
-    - **Encryption Method**: Automatic
-    - **Escrow Location Description**: (Your Company Name)
 
 ## Authorization database maintenance
 
