@@ -59,6 +59,7 @@ This policy configures the preference setting that tells Escrow Buddy to regener
 This profile ensures all new FileVault keys are escrowed to Jamf at next inventory update.
 
 - **Security & Privacy** > **FileVault** > **Escrow Personal Recovery Key**:
+    - **Scope**: All Computers
     - **Encryption Method**: Automatic
     - **Escrow Location Description**: (Your Company Name)
 
