@@ -91,7 +91,7 @@ This smart group dynamically collects Macs that need Escrow Buddy re-added to th
 - **Criteria**:
     - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
     - `[and]` &nbsp; `[Last Enrollment]` &nbsp; `[more than x days ago]` &nbsp; `[1]`
-    - `[and]` &nbsp; `[Packages Installed By Installer.app/SWU	]` &nbsp; `[has]` &nbsp; `[com.netflix.Escrow-Buddy]`
+    - `[and]` &nbsp; `[Packages Installed By Installer.app/SWU]` &nbsp; `[has]` &nbsp; `[com.netflix.Escrow-Buddy]`
     - `[and]` &nbsp; `[Escrow Buddy authdb status]` &nbsp; `[is]` &nbsp; `[Not Configured]`
 
 ### Policy: Reconfigure Escrow Buddy in authorization database
