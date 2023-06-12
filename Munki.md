@@ -24,11 +24,11 @@ If you choose not to use the AutoPkg recipe linked above, you can download the l
 
 After creating a basic pkginfo file, you may want to consider copying these keys from the AutoPkg recipe:
 
-- [minimum_os_version](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe)
-- [unattended_install](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe)
-- [unattended_uninstall](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe)
-- [uninstall_method](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe)
-- [uninstall_script](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe)
+- [minimum_os_version](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe#L33-L34)
+- [unattended_install](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe#L37-L38)
+- [unattended_uninstall](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe#L39-L40)
+- [uninstall_method](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe#L41-L42)
+- [uninstall_script](https://github.com/autopkg/homebysix-recipes/blob/master/Escrow%20Buddy/Escrow%20Buddy.munki.recipe#L43-L44)
 
 ### Manifest
 
