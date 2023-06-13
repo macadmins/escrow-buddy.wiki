@@ -1,3 +1,20 @@
+## Contents <!-- omit in toc -->
+
+- [Deployment](#deployment)
+    - [Profile: Security \& Privacy](#profile-security--privacy)
+    - [Criteria Group: Devices with FileVault Enabled and No Key Escrowed](#criteria-group-devices-with-filevault-enabled-and-no-key-escrowed)
+    - [Installing Escrow Buddy](#installing-escrow-buddy)
+        - [via Installomator](#via-installomator)
+        - [via Mosyle CDN and Bash Script](#via-mosyle-cdn-and-bash-script)
+    - [Custom Command: Configure Escrow Buddy to regenerate FileVault key at next login](#custom-command-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login)
+- [Authorization database maintenance](#authorization-database-maintenance)
+    - [Device attribute: Escrow Buddy authdb status](#device-attribute-escrow-buddy-authdb-status)
+    - [Criteria Group: Escrow Buddy installed but not in authorization database](#criteria-group-escrow-buddy-installed-but-not-in-authorization-database)
+- [Removal](#removal)
+- [Other Mosyle tips](#other-mosyle-tips)
+    - [Getting Escrow Buddy version](#getting-escrow-buddy-version)
+    - [Detecting escrow issues](#detecting-escrow-issues)
+
 ## Deployment
 
 For initial deployment of Escrow Buddy, Mosyle administrators can follow this template:
@@ -8,13 +25,13 @@ This profile ensures all new FileVault keys are escrowed to Mosyle at next MDM P
 
 - **Security & Privacy**
 - Configure the FileVault tab
-	- Remember to also either configure the additional tabs (General/Firewall) or select "Do not configure the options on this tab"
+    - Remember to also either configure the additional tabs (General/Firewall) or select "Do not configure the options on this tab"
 - Require FileVault
-	- Select an option that will create a "personal FileVault recovery key"
-	- Check the bo to "Escrow personal Recovery Key"
-	- Enter an Escrow Location Description (i.e. "Mosyle")
+    - Select an option that will create a "personal FileVault recovery key"
+    - Check the box to "Escrow personal Recovery Key"
+    - Enter an Escrow Location Description (i.e. "Mosyle")
 - Set your deferred enablement settings as desired
-	- Consider how this setting will interact with any Criteria Groups you configure. You may wish to set the "Maximum number of times FileVault can be skipped" to `-1` so that it is immediately forced upon the first reboot of the device.
+    - Consider how this setting will interact with any Criteria Groups you configure. You may wish to set the "Maximum number of times FileVault can be skipped" to `-1` so that it is immediately forced upon the first reboot of the device.
 - Assign your profile as appropriate for your environment.
 
 ### Criteria Group: Devices with FileVault Enabled and No Key Escrowed
@@ -27,39 +44,47 @@ _At the time of writing, Mosyle Criteria Groups update only once every 24 hours.
 - Your Criteria - `FDE Personal Recovery Key` - `is not` - `Escrowed`
 
 There are other useful Criteria you may wish to use to achieve proper scoping.
+
 - `FileVault Encryption` - `is` - `Enabled`
 - `First Enroll Date` - `is/was before X day(s) ago` - `2`
 - A Custom Command that runs every checkin to get a report from the device on whether FileVault is enabled and it has a profile with an instruction to escrow the key.
-```sh
-#!/bin/bash
-FDE_STATUS=$(fdesetup status)
-ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
 
-echo -n "$FDE_STATUS "
+    ```sh
+    #!/bin/bash
+    FDE_STATUS=$(fdesetup status)
+    ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
 
-if [ "FileVault is On." != "$FDE_STATUS" ]; then
-	exit 0
-fi
+    echo -n "$FDE_STATUS "
 
-if [ -a "$ESCROW_PLIST" ]; then
-	echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
-else
-	echo "KEY NOT ESCROWED"
-fi
+    if [ "FileVault is On." != "$FDE_STATUS" ]; then
+        exit 0
+    fi
 
-exit 0
-```
+    if [ -a "$ESCROW_PLIST" ]; then
+        echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
+    else
+        echo "KEY NOT ESCROWED"
+    fi
+
+    exit 0
+    ```
 
 ### Installing Escrow Buddy
-_A scripted installation is recommended over using Mosyle's `InstallPKG` profile. The Escrow Buddy pkg does not contain an app bundle. As a result, the `InstallPKG` profile will never show the proper installation status. This is a Mosyle limitation at the time of writing this guide._
+
+**NOTE**: A scripted installation is recommended over using Mosyle's `InstallPKG` profile. The Escrow Buddy pkg does not contain an app bundle. As a result, the `InstallPKG` profile will never show the proper installation status. This is a Mosyle limitation at the time of writing this guide.
 
 #### via Installomator
+
 If you use `Installomator` and have it deployed locally to your devices, you can use this one liner to install Escrow Buddy:
-`/usr/local/Installomator/Installomator escrowbuddy NOTIFY=silent INSTALL=force`
+
+```sh
+/usr/local/Installomator/Installomator escrowbuddy NOTIFY=silent INSTALL=force
+```
 
 Using `INSTALL=force` can help alleviate issues as described in the "Authorization database maintenance" section below.
 
 **As of time of writing, the pull request to include the Escrow Buddy label in Installomator is pending.** If needed, a `valuesfromarguments` command can be used (this method does not check the currently installed version):
+
 ```sh
 #!/bin/bash
 
@@ -74,6 +99,7 @@ expectedTeamID="T4SK8ZXCXG" \
 ```
 
 #### via Mosyle CDN and Bash Script
+
 Mosyle support can provide you with a generic script to install PKGs upon request. Alternately, you can use [a community script like this](https://github.com/SecondSonConsulting/macOS-Scripts/blob/main/installGenericPKG.sh) to script the download/installation of Escrow Buddy while hosting the PKG from your CDN.
 
 ### Custom Command: Configure Escrow Buddy to regenerate FileVault key at next login
@@ -87,15 +113,15 @@ This command configures the preference setting that tells Escrow Buddy to regene
     _Alternatively, add this line to the end of your Installomator or Custom Command PKG Installation Script._
 - **Assignment for remediation**: "Devices with FileVault Enabled and No Key Escrowed" smart group (see above)
 - **Execution Settings for remediation**:
-	- `Only based on schedule or events`
-	- `On custom date(s)`
-		- The admin should decide the best schedule for their own environment.
-		- Likely you only want this to run once every few days, or once p/week.
+    - `Only based on schedule or events`
+    - `On custom date(s)`
+        - The admin should decide the best schedule for their own environment.
+        - Likely you only want this to run once every few days, or once p/week.
 - **Assignment for one-off key rotation**: "All Computers" or as needed
-- **Execution settings for one-off key rotation**: 
-	- `Every "Device Info" update`
-	- `Only once (Event Required)`
-		- You will need to purge the results of the Custom Command for any individual device before this will run a second time.
+- **Execution settings for one-off key rotation**:
+    - `Every "Device Info" update`
+    - `Only once (Event Required)`
+        - You will need to purge the results of the Custom Command for any individual device before this will run a second time.
 
 ## Authorization database maintenance
 
@@ -125,10 +151,7 @@ if [ -d "$escrowBuddyBundle" ]; then
 else
     echo "Not Installed"
 fi
-
 ```
-
-
 
 ### Criteria Group: Escrow Buddy installed but not in authorization database
 
@@ -138,7 +161,7 @@ If you're automating this to ensure the tool is present on all of your devices, 
 
 ## Removal
 
-To uninstall Escrow Buddy using Mosyle, you can copy/paste [this entire script](https://github.com/macadmins/escrow-buddy/blob/main/scripts/uninstall.sh) into a Custom Command and set whatever Execution is appropriate. Be sure to choose"Only Once".
+To uninstall Escrow Buddy using Mosyle, you can copy/paste [this entire script](https://github.com/macadmins/escrow-buddy/blob/main/scripts/uninstall.sh) into a Custom Command and set whatever Execution is appropriate. Be sure to choose "Only Once".
 
 ## Other Mosyle tips
 
