@@ -11,6 +11,7 @@ This page contains common questions relating to aspects of Escrow Buddy usage.
     - [After a macOS update/upgrade, Escrow Buddy is no longer in the authorization database. Why?](#after-a-macos-updateupgrade-escrow-buddy-is-no-longer-in-the-authorization-database-why)
     - [Will Escrow Buddy automatically update on my managed Macs when new versions are available?](#will-escrow-buddy-automatically-update-on-my-managed-macs-when-new-versions-are-available)
     - [Can I use Escrow Buddy to change from institutional to personal recovery keys?](#can-i-use-escrow-buddy-to-change-from-institutional-to-personal-recovery-keys)
+    - [Does Escrow Buddy call back to my MDM to determine which Macs need a key?](#does-escrow-buddy-call-back-to-my-mdm-to-determine-which-macs-need-a-key)
 - [MDMs and other tools](#mdms-and-other-tools)
     - [Does Escrow Buddy work with any MDM?](#does-escrow-buddy-work-with-any-mdm)
     - [Does Escrow Buddy support escrowing keys to a Crypt Server or non-MDM location?](#does-escrow-buddy-support-escrowing-keys-to-a-crypt-server-or-non-mdm-location)
@@ -83,6 +84,14 @@ No. You'll need to download, test, and deploy new versions. Consider using [thes
 ### Can I use Escrow Buddy to change from institutional to personal recovery keys?
 
 Yes! Since Apple [no longer recommends](https://support.apple.com/guide/deployment/manage-filevault-with-mdm-dep0a2cb7686/1/web/1.0) institutional recovery keys (IRK), administrators can use Escrow Buddy as a means to switch those Macs to use personal recovery keys (PRK) instead. Follow the [[Deployment]] steps and set `GenerateNewKey` to true on Macs with IRKs, and a new PRK will be generated and escrowed at next login.
+
+### Does Escrow Buddy call back to my MDM to determine which Macs need a key?
+
+No, Escrow Buddy doesn't communicate to your MDM at all.
+
+For input, Escrow Buddy relies on (among other things) the value of the `GenerateNewKey` preference: if that preference is True upon login, Escrow Buddy generates a new key. If that preference is False or unset, Escrow Buddy takes no action. For MDMs that support criteria-based dynamic scripting, you can set the `GenerateNewKey` preference based on the escrow status of each Mac in the MDM, and Escrow Buddy will act accordingly.
+
+For output, Escrow Buddy simply provides the needed credentials in-memory to `fdesetup`. The work of actually generating the new personal recovery key and escrowing to the MDM is handled entirely by macOS first-party mechanisms, not by Escrow Buddy directly.
 
 ---
 
