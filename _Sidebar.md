@@ -5,5 +5,6 @@
 - [[Examples]]
     - [[Jamf]]
     - [[Munki]]
+    - [[Mosyle]]
 - [[Development]]
 - [[Recovery]]
