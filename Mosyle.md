@@ -1,18 +1,3 @@
-## Contents
-- [[#Profile: Security & Privacy|Profile: Security & Privacy]]
-- [[#Criteria Group: Devices with FileVault Enabled and No Key Escrowed|Criteria Group: Devices with FileVault Enabled and No Key Escrowed]]
-- [[#Installing Escrow Buddy|Installing Escrow Buddy]]
-	- [[#Installing Escrow Buddy#via Installomator|via Installomator]]
-	- [[#Installing Escrow Buddy#via Mosyle CDN and Bash Script|via Mosyle CDN and Bash Script]]
-- [[#Custom Command: Configure Escrow Buddy to regenerate FileVault key at next login|Custom Command: Configure Escrow Buddy to regenerate FileVault key at next login]]
-- [[#Authorization database maintenance|Authorization database maintenance]]
-- [[#Authorization database maintenance#Device attribute: Escrow Buddy authdb status|Device attribute: Escrow Buddy authdb status]]
-- [[#Authorization database maintenance#Criteria Group: Escrow Buddy installed but not in authorization database|Criteria Group: Escrow Buddy installed but not in authorization database]]
-- [[#Removal|Removal]]
-- [[#Other Mosyle tips|Other Mosyle tips]]
-- [[#Other Mosyle tips#Getting Escrow Buddy version|Getting Escrow Buddy version]]
-- [[#Other Mosyle tips#Detecting escrow issues|Detecting escrow issues]]
-
 ## Deployment
 
 For initial deployment of Escrow Buddy, Mosyle administrators can follow this template:
