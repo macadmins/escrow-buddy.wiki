@@ -19,7 +19,7 @@ This profile ensures all new FileVault keys are escrowed to Mosyle at next MDM P
 
 ### Criteria Group: Devices with FileVault Enabled and No Key Escrowed
 
-This suggestion for a Criteria Group which will dynamically populate with any device that the Mosyle server does not have an escrowed key.
+This is a suggestion for a Criteria Group which will dynamically populate with any device that the Mosyle server does not have an escrowed key.
 
 _At the time of writing, Mosyle Criteria Groups update only once every 24 hours._
 
