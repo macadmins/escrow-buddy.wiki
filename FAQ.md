@@ -82,7 +82,7 @@ Tips for configuring this on various MDMs can be found in the [[Examples]] wiki 
 
 As of macOS Ventura, installation of background items like launchdaemons cause a user-visible notification to appear. Properly managing this notification depends on things well outside of Escrow Buddy's core focus, so we opted to keep things simple and focused.
 
-However, if you're interested in building your own daemon for authdb maintenance, executing the script at `/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle/Contents/Resources/AuthDBSetup.sh` from your daemon might be worth trying.
+However, if you're interested in building your own daemon for authdb maintenance, executing the above-referenced `AuthDBSetup.sh` script from your daemon might be worth trying.
 
 ### Will Escrow Buddy automatically update on my managed Macs when new versions are available?
 
