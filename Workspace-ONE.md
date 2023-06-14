@@ -69,53 +69,57 @@ Latest Escrow Buddy package downloaded from [this page](https://github.com/macad
 #### Deploying pkg to Devices
 
 1. Once you have downloaded the pkg, parse the pkg using the VMware Admin Assistant
+
 2. Upload the output (pkg and plist) to WS1 under Resources>Apps>Native
+
 3. Configure the following scripts:
+
   * Install Check Script
-```sh
-#!/bin/bash
+    ```sh
+    #!/bin/bash
 
-target_version=1.0.0
-appName="Escrow Buddy"
-escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
-dbEntry="<string>Escrow Buddy:Invoke,privileged</string>"
-VERSION_KEY="CFBundleShortVersionString"
+    target_version=1.0.0
+    appName="Escrow Buddy"
+    escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
+    dbEntry="<string>Escrow Buddy:Invoke,privileged</string>"
+    VERSION_KEY="CFBundleShortVersionString"
 
-# Check if escrow buddy is installed First
-if [ -f "$BUNDLE_PATH/Contents/Info.plist" ]; then
-  #get current version of escrow buddy
-  RESULT=$(defaults read "$BUNDLE_PATH/Contents/Info.plist" "$VERSION_KEY")
-  echo current version: $current_version
+    # Check if escrow buddy is installed First
+    if [ -f "$BUNDLE_PATH/Contents/Info.plist" ]; then
+      #get current version of escrow buddy
+      RESULT=$(defaults read "$BUNDLE_PATH/Contents/Info.plist" "$VERSION_KEY")
+      echo current version: $current_version
 
-  #convert version number to individual
-  function version { echo "$@" | /usr/bin/awk -F. '{ printf("%d%03d%03d%03d\n", $1,$2,$3,$4); }'; }
+      #convert version number to individual
+      function version { echo "$@" | /usr/bin/awk -F. '{ printf("%d%03d%03d%03d\n", $1,$2,$3,$4); }'; }
 
-  # Compare with the version we want to install
-  if [ $(version $current_version) -lt $(version $target_version) ]; then
-    # version installed is less than target - install
-    echo "Install $appName"
-    exit 0
-  else
-    # version installed is same or greater than target
-    echo "$appName is installed"
-    # check if auth db needs repair
-    if /usr/bin/security authorizationdb read system.login.console 2>/dev/null | grep -q "$dbEntry"; then
-      echo "Auth Enabled"
-      exit 1
+      # Compare with the version we want to install
+      if [ $(version $current_version) -lt $(version $target_version) ]; then
+        # version installed is less than target - install
+        echo "Install $appName"
+        exit 0
+      else
+        # version installed is same or greater than target
+        echo "$appName is installed"
+        # check if auth db needs repair
+        if /usr/bin/security authorizationdb read system.login.console 2>/dev/null | grep -q "$dbEntry"; then
+          echo "Auth Enabled"
+          exit 1
+        else
+          echo "Auth Disabled - reinstall"
+          exit 0
+        fi
+      fi
     else
-      echo "Auth Disabled - reinstall"
+      # escrow buddy is not installed - need to install
+      echo "Install $appName"
       exit 0
     fi
-  fi
-else
-  # escrow buddy is not installed - need to install
-  echo "Install $appName"
-  exit 0
-fi
-```
+    ```
   * [Uninstall Script](https://github.com/macadmins/escrow-buddy/blob/main/scripts/uninstall.sh)
 
 4. Assign the app as appropriate for your environment with the following settings:
+
   * App Delivery Method: Auto
   * Display in App Catalog: Disabled
   * Remove on Unenroll: Enabled
@@ -136,11 +140,11 @@ As the uninstall script is provided in the package deployment details of Workspa
 If you have Freestyle Orchestrator enabled in your environment, consider using it to assign the app to devices:
 * Utilize the Sensor value "KEY NOT ESCROWED" as the criteria for app install
 * In this method also remove the following lines from the Sensor script and add to the app's post install script:
-```sh
-#check if escrow buddy is installed
-escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
-if [ -d "$escrowBuddyBundle" ]; then
-  #request escrow buddy to regenerate a new key upon next login
-  defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
-fi
-```
+  ```sh
+  # Check if escrow buddy is installed
+  escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
+  if [ -d "$escrowBuddyBundle" ]; then
+    #request escrow buddy to regenerate a new key upon next login
+    defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
+  fi
+  ```
