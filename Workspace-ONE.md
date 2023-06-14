@@ -1,14 +1,14 @@
 ## Contents <!-- omit in toc -->
 
 - [Deployment](#deployment)
-    - [Profile: Disk Encryption](#profile-disk-encryption)
-    - [Sensor](#sensor)
-    - [Installing Escrow Buddy](#installing-escrow-buddy)
-        - [Deploying pkg to Devices](#deploying-pkg-to-devices)
-            - [Automated Authorization Database Maintenance](#automated-authorization-database-maintenance)
-            - [Removing pkg from Devices](#removing-pkg-from-devices)
+  - [Profile: Disk Encryption](#profile-disk-encryption)
+  - [Sensor](#sensor)
+  - [Installing Escrow Buddy](#installing-escrow-buddy)
+    - [Deploying pkg to Devices](#deploying-pkg-to-devices)
+      - [Automated Authorization Database Maintenance](#automated-authorization-database-maintenance)
+      - [Removing pkg from Devices](#removing-pkg-from-devices)
 - [Other Workspace ONE Tips](#other-workspace-one-tips)
-    - [Using Freestyle Orchestrator](#using-freestyle-orchestrator)
+  - [Using Freestyle Orchestrator](#using-freestyle-orchestrator)
 
 ## Deployment
 
@@ -127,7 +127,7 @@ This function is handled automatically through the use of the Install Check Scri
 
 ##### Removing pkg from Devices
 
-As the uninstall script is provided in the package deployment details of Workspace ONE, whenever the app is removed (admin initiated, MDM removed, Freestyle, etc.) the app will be removed properly using the script. 
+As the uninstall script is provided in the package deployment details of Workspace ONE, whenever the app is removed (admin initiated, MDM removed, Freestyle, etc.) the app will be removed properly using the script.
 
 ## Other Workspace ONE Tips
 
