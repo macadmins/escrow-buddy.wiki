@@ -6,5 +6,6 @@
     - [[Jamf]]
     - [[Munki]]
     - [[Mosyle]]
+    - [[Kandji]]
 - [[Development]]
 - [[Recovery]]
