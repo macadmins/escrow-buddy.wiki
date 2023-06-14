@@ -9,6 +9,7 @@ This page contains common questions relating to aspects of Escrow Buddy usage.
 - [Advanced usage](#advanced-usage)
     - [How do I view Escrow Buddy's logs?](#how-do-i-view-escrow-buddys-logs)
     - [After a macOS update/upgrade, Escrow Buddy is no longer in the authorization database. Why?](#after-a-macos-updateupgrade-escrow-buddy-is-no-longer-in-the-authorization-database-why)
+    - [Why doesn't Escrow Buddy include a launchdaemon that fixes the authdb automatically after macOS upgrades?](#why-doesnt-escrow-buddy-include-a-launchdaemon-that-fixes-the-authdb-automatically-after-macos-upgrades)
     - [Will Escrow Buddy automatically update on my managed Macs when new versions are available?](#will-escrow-buddy-automatically-update-on-my-managed-macs-when-new-versions-are-available)
     - [Can I use Escrow Buddy to change from institutional to personal recovery keys?](#can-i-use-escrow-buddy-to-change-from-institutional-to-personal-recovery-keys)
     - [Does Escrow Buddy call back to my MDM to determine which Macs need a key?](#does-escrow-buddy-call-back-to-my-mdm-to-determine-which-macs-need-a-key)
@@ -76,6 +77,12 @@ Once you've tested and are confident that Escrow Buddy works with the versions o
     /Library/Security/SecurityAgentPlugins/Escrow\ Buddy.bundle/Contents/Resources/AuthDBSetup.sh
 
 Tips for configuring this on various MDMs can be found in the [[Examples]] wiki page.
+
+### Why doesn't Escrow Buddy include a launchdaemon that fixes the authdb automatically after macOS upgrades?
+
+As of macOS Ventura, installation of background items like launchdaemons cause a user-visible notification to appear. Properly managing this notification depends on things well outside of Escrow Buddy's core focus, so we opted to keep things simple and focused.
+
+However, if you're interested in building your own daemon for authdb maintenance, executing the script at `/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle/Contents/Resources/AuthDBSetup.sh` from your daemon might be worth trying.
 
 ### Will Escrow Buddy automatically update on my managed Macs when new versions are available?
 
