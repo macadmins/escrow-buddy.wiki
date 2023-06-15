@@ -121,9 +121,9 @@ Latest Escrow Buddy package downloaded from [this page](https://github.com/macad
     VERSION_KEY="CFBundleShortVersionString"
 
     # Check if escrow buddy is installed First
-    if [ -f "$BUNDLE_PATH/Contents/Info.plist" ]; then
+    if [ -f "$escrowBuddyBundle/Contents/Info.plist" ]; then
       #get current version of escrow buddy
-      RESULT=$(defaults read "$BUNDLE_PATH/Contents/Info.plist" "$VERSION_KEY")
+      current_version=$(defaults read "$escrowBuddyBundle/Contents/Info.plist" "$VERSION_KEY")
       echo current version: $current_version
 
       #convert version number to individual
