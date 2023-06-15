@@ -40,6 +40,9 @@ This is a suggestion for a Sensor which will help report on which devices do not
     #!/bin/bash
     FDE_STATUS=$(fdesetup status)
     ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
+    WS1_LOCATION="VMware AirWatch"
+    PRK_LOCATION="/var/db/FileVaultPRK.dat"
+    WS1_PRK_ISSUER="CN=AwDiskEncryption,O=VMWare"
 
     echo -n "$FDE_STATUS "
 
@@ -48,19 +51,52 @@ This is a suggestion for a Sensor which will help report on which devices do not
     fi
 
     if [ -a "$ESCROW_PLIST" ]; then
-        echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
-    else
-        echo "KEY NOT ESCROWED"
-        #check if escrow buddy is installed
-        escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
-        if [ -d "$escrowBuddyBundle" ]; then
-          #request escrow buddy to regenerate a new key upon next login
-          defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
+        #verify key location is set correctly
+        escrowLocation=$(defaults read "$ESCROW_PLIST" Location)
+        if [ "$escrowLocation" = "$WS1_LOCATION" ]; then
+            #verify key has been generated
+            prkIssuer=$(/usr/bin/openssl cms -cmsout -in "$PRK_LOCATION" -inform DER -noout -print | /usr/bin/grep "issuer:" | /usr/bin/awk '{print $2 $3}')
+            if [ "$prkIssuer" = "$WS1_PRK_ISSUER" ] && [ -a "$PRK_LOCATION" ]; then
+                #key is escrowed properly
+                echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
+            else
+                #key is not escrowed properly
+                echo "KEY NOT ESCROWED"
+
+                ## ENFORCES KEY REGENERATION VIA ESCROW BUDDY
+                #check if escrow buddy is installed
+                escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
+                if [ -d "$escrowBuddyBundle" ]; then
+                  #request escrow buddy to regenerate a new key upon next login
+                  defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
+                  echo "Escrow Buddy GenerateNewKey Flag Enabled"
+                fi
+            fi
+        else
+            #key is using wrong location - WS1 profile not installed
+            echo "Key not set to escrow to WS1"
         fi
+    else
+        # FDERecoveryKeyEscrow profile key is missing
+        echo "FDERecoveryKeyEscrow Profile Not Installed"
     fi
 
     exit 0
     ```
+
+#### Sensor Value Descriptions
+* FileVault if Off.
+  * FileVault has not been enabled on the device. Ensure you have deployed the Disk Encryption profile. 
+* FileVault is On. Key Set to be Escrowed to: VMware AirWatch
+  * FileVault is enabled and key is being escrowed WS1 properly **(GOOD STATE)**
+* FileVault is On. KEY NOT ESCROWED
+  * FileVault is enabled and key is not being escrowed WS1 properly
+* FileVault is On. KEY NOT ESCROWED Escrow Buddy GenerateNewKey Flag Enabled
+  * FileVault is enabled and key is being escrowed WS1 properly, but Escrow Buddy has been set to regenerate the key
+* FileVault is On. Key not set to escrow to WS1
+  * FileVault is enabled and key is being escrowed, but not to WS1. Perhaps a prior MDM if device has been migrated. Ensure you have configured the Disk Encryption profile properly. 
+* FileVault is On. FDERecoveryKeyEscrow Profile Not Installed
+  * FileVault is enabled, but no recovery key has been set to be escrowed. Ensure you have configured the Disk Encryption profile properly. 
 
 ### Installing Escrow Buddy
 
