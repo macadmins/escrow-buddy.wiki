@@ -8,5 +8,6 @@
     - [[Mosyle]]
     - [[Kandji]]
     - [[Workspace ONE]]
+    - [[Intune]]
 - [[Development]]
 - [[Recovery]]
