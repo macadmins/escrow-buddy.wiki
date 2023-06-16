@@ -42,7 +42,7 @@ This is a suggestion for a Sensor which will help report on which devices do not
     ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
     WS1_LOCATION="VMware AirWatch"
     PRK_LOCATION="/var/db/FileVaultPRK.dat"
-    WS1_PRK_ISSUER="CN=AwDiskEncryption,O=VMWare"
+    WS1_PRK_ISSUER="AwDiskEncryption"
 
     echo -n "$FDE_STATUS "
 
@@ -55,8 +55,8 @@ This is a suggestion for a Sensor which will help report on which devices do not
         escrowLocation=$(defaults read "$ESCROW_PLIST" Location)
         if [ "$escrowLocation" = "$WS1_LOCATION" ]; then
             #verify key has been generated
-            prkIssuer=$(/usr/bin/openssl cms -cmsout -in "$PRK_LOCATION" -inform DER -noout -print | /usr/bin/grep "issuer:" | /usr/bin/awk '{print $2 $3}')
-            if [ "$prkIssuer" = "$WS1_PRK_ISSUER" ] && [ -a "$PRK_LOCATION" ]; then
+            prkIssuer=$(/usr/bin/openssl cms -cmsout -in "$PRK_LOCATION" -inform DER -noout -print | /usr/bin/grep "issuer:")
+            if [[ "$prkIssuer" = *"$WS1_PRK_ISSUER"* ]]; then
                 #key is escrowed properly
                 echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
             else
