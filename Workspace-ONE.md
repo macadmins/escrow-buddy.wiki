@@ -174,13 +174,15 @@ As the uninstall script is provided in the package deployment details of Workspa
 ### Using Freestyle Orchestrator
 
 If you have Freestyle Orchestrator enabled in your environment, consider using it to assign the app to devices:
-* Utilize the Sensor value "KEY NOT ESCROWED" as the criteria for app install
+* Utilize the Sensor value "FileVault is On. KEY NOT ESCROWED" as the criteria for app install
 * In this method also remove the following lines from the Sensor script and add to the app's post install script:
   ```sh
-  # Check if escrow buddy is installed
+  ## ENFORCES KEY REGENERATION VIA ESCROW BUDDY
+  #check if escrow buddy is installed
   escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
   if [ -d "$escrowBuddyBundle" ]; then
     #request escrow buddy to regenerate a new key upon next login
     defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
+    echo "Escrow Buddy GenerateNewKey Flag Enabled"
   fi
   ```
