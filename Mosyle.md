@@ -96,6 +96,7 @@ Using `INSTALL=force` can help alleviate issues as described in the "Authorizati
     downloadURL=\$"(downloadURLFromGit macadmins escrow-buddy )" \
     expectedTeamID="T4SK8ZXCXG" appNewVersion=\$"(versionFromGit macadmins escrow-buddy )" \
     packageID="com.netflix.Escrow-Buddy" \
+
 ```
 
 #### via Mosyle CDN and Bash Script
