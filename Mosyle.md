@@ -83,19 +83,19 @@ If you use `Installomator` and have it deployed locally to your devices, you can
 
 Using `INSTALL=force` can help alleviate issues as described in the "Authorization database maintenance" section below.
 
-**As of time of writing, the pull request to include the Escrow Buddy label in Installomator is pending.** If needed, a `valuesfromarguments` command can be used (this method does not check the currently installed version):
+**As of time of writing, the pull request to include the Escrow Buddy label in Installomator is pending.** If needed, a `valuesfromarguments` command can be used:
 
 ```sh
 #!/bin/bash
 
 /usr/local/Installomator/Installomator.sh \
-valuesfromarguments \
-name="Escrow\ Buddy" \
-type="pkg" \
-archiveName="Escrow.Buddy-[0-9.]*.pkg" \
-downloadURL="\$(downloadURLFromGit macadmins escrow-buddy )" \
-appNewVersion="\$(versionFromGit macadmins escrow-buddy )" \
-expectedTeamID="T4SK8ZXCXG" \
+    valuesfromarguments \
+    name="Escrow\ Buddy" \
+    type=pkg \
+    archiveName="Escrow.Buddy-[0-9.]*.pkg" \
+    downloadURL=\$"(downloadURLFromGit macadmins escrow-buddy )" \
+    expectedTeamID="T4SK8ZXCXG" appNewVersion=\$"(versionFromGit macadmins escrow-buddy )" \
+    packageID="com.netflix.Escrow-Buddy" \
 ```
 
 #### via Mosyle CDN and Bash Script
