@@ -8,6 +8,7 @@
 - Your managed Macs must:
     - be enrolled in an MDM
     - have macOS Mojave 10.14.4 or newer
+        - Note: Deployment to Macs with less than 10.14.4 may be possible by deploying [this Swift 5 runtime support package](https://support.apple.com/kb/DL1998?locale=en_US), but this is not officially supported by the Escrow Buddy maintainers.
 - Your MDM must:
     - support FileVault recovery key escrow
     - deploy a configuration profile with the [FDERecoveryKeyEscrow](https://developer.apple.com/documentation/devicemanagement/fderecoverykeyescrow) payload
