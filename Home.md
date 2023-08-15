@@ -19,3 +19,7 @@ Some of the most important pages include:
     Recommendations for using Escrow Buddy with specific MDMs and tools.
 
 See the sidebar to the right for full wiki contents.
+
+---
+
+If you've deployed Escrow Buddy at your organization, consider submitting [this brief survey](https://forms.gle/cRY3t2cRwZMQtGbb8) that helps us gauge the project's community impact. Thank you!
