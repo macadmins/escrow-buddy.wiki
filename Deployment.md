@@ -33,3 +33,7 @@
     It is recommended to have this script run dynamically on Macs that need it using your MDM's dynamic scoping feature. See the [[Examples]] page for examples.
 
 That's it! The next time a FileVault-authorized user logs in to the Mac, a new FileVault personal recovery key will be generated and escrowed to your MDM.
+
+---
+
+If you've deployed Escrow Buddy at your organization, consider submitting [this brief survey](https://forms.gle/cRY3t2cRwZMQtGbb8) that helps us gauge the project's community impact. Thank you!
