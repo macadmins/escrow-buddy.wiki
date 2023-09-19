@@ -11,6 +11,7 @@
     - [Policy: Reconfigure Escrow Buddy in authorization database](#policy-reconfigure-escrow-buddy-in-authorization-database)
 - [Removal](#removal)
 - [Other Jamf tips](#other-jamf-tips)
+    - [Relevant product issues](#relevant-product-issues)
     - [Getting Escrow Buddy version](#getting-escrow-buddy-version)
     - [Detecting escrow recidivism](#detecting-escrow-recidivism)
     - [Tracking FileVault escrow metrics](#tracking-filevault-escrow-metrics)
@@ -33,6 +34,8 @@ This profile ensures all new FileVault keys are escrowed to Jamf at next invento
 ### Smart Group: Active Macs without a valid FileVault key
 
 This smart group dynamically collects Macs that need a new FileVault recovery key generated and escrowed.
+
+**NOTE**: See the [Relevant product issues](#relevant-product-issues) section for important information about the criteria below.
 
 - **Criteria**:
     - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
@@ -110,6 +113,14 @@ To uninstall Escrow Buddy using Jamf, you can use a once-per-computer policy wit
 
 ## Other Jamf tips
 
+### Relevant product issues
+
+⚠️ NOTE: As of September 2023, deployment and configuration of Escrow Buddy may be affected by the following Jamf product issue:
+
+- **PI110992: FileVault Recovery Key switches from "Valid" to "Unknown" after an inventory update**
+
+Be aware that this may result in Macs with valid escrowed keys being incorrectly regenerated and re-escrowed, if you use the `FileVault 2 Partition Encryption State` criterion in smart groups.
+
 ### Getting Escrow Buddy version
 
 Default Jamf inventory collection does not collect versions of non-app bundles like authorization plugins. You can use this extension attribute to retrieve the installed version of Escrow Buddy.
@@ -131,7 +142,7 @@ echo "<result>$RESULT</result>"
 
 ### Detecting escrow recidivism
 
-Jamf users have reported that Macs that previously showed a "valid" FileVault recovery key can occasionally change to "invalid" or "unknown." The reasons for this aren't always clear, but if you set up the [Configure Escrow Buddy to Regenerate FileVault key at next login](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) policy as shown above, with frequency set to Weekly, Jamf will take care of communicating to Escrow Buddy that a new key generation is needed at next login.
+Jamf users have reported that Macs that previously showed a "valid" FileVault recovery key can occasionally change to "invalid" or "unknown." This may be because of the [product issue detailed here](#relevant-product-issues). If you set up the [Configure Escrow Buddy to Regenerate FileVault key at next login](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) policy as shown above, with frequency set to Weekly, Jamf will take care of communicating to Escrow Buddy that a new key generation is needed at next login.
 
 If additional metrics are desired, you can replace the one-line `defaults write` command shown above with this script in the [policy](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) payload:
 
@@ -161,6 +172,8 @@ For tracking progress towards successful escrow of your whole fleet's FileVault 
 
 #### Advanced computer search: Valid FileVault PRK Escrowed
 
+**NOTE**: See the [Relevant product issues](#relevant-product-issues) section for important information about the criteria below.
+
 - **Criteria**:
     - `[Managed]` &nbsp; `[is]` &nbsp; `[Managed]`
     - `[and]` &nbsp; `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
@@ -169,6 +182,8 @@ For tracking progress towards successful escrow of your whole fleet's FileVault 
     - `[and]` &nbsp; `[FileVault 2 Individual Key Validation]` &nbsp; `[is]` &nbsp; `[Valid]`
 
 #### Advanced computer search: No valid FileVault PRK Escrowed
+
+**NOTE**: See the [Relevant product issues](#relevant-product-issues) section for important information about the criteria below.
 
 - **Criteria**:
     - `[Managed]` &nbsp; `[is]` &nbsp; `[Managed]`
