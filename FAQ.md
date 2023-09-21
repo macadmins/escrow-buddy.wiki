@@ -6,6 +6,7 @@ This page contains common questions relating to aspects of Escrow Buddy usage.
     - [What if a user wants to have a copy of their own key?](#what-if-a-user-wants-to-have-a-copy-of-their-own-key)
     - [Is there any harm in leaving Escrow Buddy installed after the FileVault key has been escrowed successfully?](#is-there-any-harm-in-leaving-escrow-buddy-installed-after-the-filevault-key-has-been-escrowed-successfully)
     - [Why do I need to set the `GenerateNewKey` preference? Should I bundle it with the install itself?](#why-do-i-need-to-set-the-generatenewkey-preference-should-i-bundle-it-with-the-install-itself)
+    - [Can I force users to log out in order to generate a new key?](#can-i-force-users-to-log-out-in-order-to-generate-a-new-key)
 - [Advanced usage](#advanced-usage)
     - [How do I view Escrow Buddy's logs?](#how-do-i-view-escrow-buddys-logs)
     - [After a macOS update/upgrade, Escrow Buddy is no longer in the authorization database. Why?](#after-a-macos-updateupgrade-escrow-buddy-is-no-longer-in-the-authorization-database-why)
@@ -50,6 +51,12 @@ Additionally, some Macs may need a FileVault key generated and escrowed at multi
 
 Therefore, we recommend keeping the Escrow Buddy _install_ logic separate from (but parallel to) the `GenerateNewKey` _configuration_ action. See the [[Examples]] section for tips on doing this in specific MDMs.
 
+### Can I force users to log out in order to generate a new key?
+
+Escrow Buddy does not include any user interface or notifications, and we don't recommend wrapping it in one. If you already have other enforcement active that requires a logout or restart (for example, timely installation of macOS updates), you probably don't need to do anything extra to get users to log out.
+
+However, a few reminder and enforcement options are outlined in [this blog post](https://www.elliotjordan.com/posts/escrow-buddy-reminders/).
+
 ---
 
 ## Advanced usage
@@ -77,6 +84,8 @@ Once you've tested and are confident that Escrow Buddy works with the versions o
     /Library/Security/SecurityAgentPlugins/Escrow\ Buddy.bundle/Contents/Resources/AuthDBSetup.sh
 
 Tips for configuring this on various MDMs can be found in the [[Examples]] wiki page.
+
+Also see this related blog post: [Managing login mechanisms in the macOS authorization database](https://www.elliotjordan.com/posts/macos-authdb-mechs/)
 
 ### Why doesn't Escrow Buddy include a launchdaemon that fixes the authdb automatically after macOS upgrades?
 
