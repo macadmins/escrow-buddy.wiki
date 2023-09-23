@@ -29,6 +29,8 @@ This page contains common questions relating to aspects of Escrow Buddy usage.
 
 After login, the key will be stored locally until the next `SecurityInfo` MDM command. The response to this command will store the recovery key in MDM. The timing of this command/response varies by MDM vendor. See the [Troubleshooting](#was-the-pre-escrow-dat-file-created) section below for details.
 
+The method outlined in [this blog post](https://www.elliotjordan.com/posts/filevault-escrow-daemon/) may be of interest to those who wish to minimize the time between FileVault key generation and escrow.
+
 ### What happens to the old recovery keys I have stored elsewhere?
 
 Once a new key is generated, the old key is no longer valid. You can discard them.

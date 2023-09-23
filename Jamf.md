@@ -13,6 +13,7 @@
 - [Other Jamf tips](#other-jamf-tips)
     - [Relevant product issues](#relevant-product-issues)
     - [Getting Escrow Buddy version](#getting-escrow-buddy-version)
+    - [Speeding up time between key generation and escrow](#speeding-up-time-between-key-generation-and-escrow)
     - [Detecting escrow recidivism](#detecting-escrow-recidivism)
     - [Tracking FileVault escrow metrics](#tracking-filevault-escrow-metrics)
         - [Advanced computer search: Valid FileVault PRK Escrowed](#advanced-computer-search-valid-filevault-prk-escrowed)
@@ -139,6 +140,10 @@ fi
 
 echo "<result>$RESULT</result>"
 ```
+
+### Speeding up time between key generation and escrow
+
+[This blog post](https://www.elliotjordan.com/posts/filevault-escrow-daemon/) provides a method of triggering `jamf recon` immediately after new FileVault keys are generated and ready to escrow.
 
 ### Detecting escrow recidivism
 

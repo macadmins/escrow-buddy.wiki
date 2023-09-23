@@ -7,6 +7,7 @@
 - [Removal](#removal)
 - [Other Kandji tips](#other-kandji-tips)
     - [Getting Escrow Buddy version](#getting-escrow-buddy-version)
+    - [Speeding up time between key generation and escrow](#speeding-up-time-between-key-generation-and-escrow)
     - [Detecting escrow recidivism](#detecting-escrow-recidivism)
     - [Tracking FileVault escrow metrics](#tracking-filevault-escrow-metrics)
 
@@ -55,6 +56,10 @@ To uninstall Escrow Buddy using Kandji, you can use a once-per-computer Library 
 ### Getting Escrow Buddy version
 
 **HELP WANTED**: If you're a Kandji admin, please consider contributing to this section.
+
+### Speeding up time between key generation and escrow
+
+[This blog post](https://www.elliotjordan.com/posts/filevault-escrow-daemon/) provides a method of triggering `kandji update-mdm` immediately after new FileVault keys are generated and ready to escrow.
 
 ### Detecting escrow recidivism
 
