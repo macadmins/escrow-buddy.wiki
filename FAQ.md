@@ -75,6 +75,8 @@ Or to view the logs retroactively, use this command:
 
 (Adjust `24h` to the desired timeframe.)
 
+If failures are happening at installation/deployment time rather that at login time, check for clues in _/var/log/install.log_ as you would with any macOS installer.
+
 ### After a macOS update/upgrade, Escrow Buddy is no longer in the authorization database. Why?
 
 Some macOS updates and upgrades reset the authorization database to its default state, which will deactivate Escrow Buddy and prevent FileVault key generation upon next login.
