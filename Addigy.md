@@ -1,16 +1,24 @@
-# Contents
+## Contents <!-- omit in toc -->
+
+- [Deployment](#deployment)
+    - [Profile](#profile)
+- [Monitoring](#monitoring)
+- [Removal](#removal)
+
 
 ## Deployment
 
 Escrow Buddy is a stop gap measure to get personal recovery keys that are missing! Enforcement should be happening via an MDM profile.
 
-See **[Enforcing FileVault with Addigy Mobile Device Management (MDM)](https://support.addigy.com/hc/en-us/articles/4403549578899-Enforcing-FileVault-with-Addigy-Mobile-Device-Management-MDM-)**
+See these two Addigy KB articles, in addition to the specifics below.
+
+- [Reissue FileVault Recovery Keys with Escrow Buddy](https://support.addigy.com/hc/en-us/articles/21413573606931-Reissue-FileVault-Recovery-Keys-with-Escrow-Buddy)
+- [Enforcing FileVault with Addigy Mobile Device Management (MDM)](https://support.addigy.com/hc/en-us/articles/4403549578899-Enforcing-FileVault-with-Addigy-Mobile-Device-Management-MDM-)
+
 
 ### Profile
 
 An MDM profile that looks like this should be in place before deployment.
-
-**[Enforcing FileVault with Addigy Mobile Device Management (MDM)](https://support.addigy.com/hc/en-us/articles/4403549578899-Enforcing-FileVault-with-Addigy-Mobile-Device-Management-MDM-)**
 
 * Catalog > MDM Profiles > New > Security and Privacy > FileVault
 * Click Include on the first entry and ensure everything is selected
@@ -20,7 +28,7 @@ An MDM profile that looks like this should be in place before deployment.
   * Prevent FileVault from being disabled
   * Escrow Personal Recovery Key
 
-### Monitoring
+## Monitoring
 
 I'd recommend using monitoring with a built in remediation.
 
@@ -94,3 +102,7 @@ function remediate() {
 authorizationdbCheck
 remediate
 ```
+
+## Removal
+
+To uninstall Escrow Buddy using Addigy, configure this [uninstall script](https://github.com/macadmins/escrow-buddy/blob/main/scripts/uninstall.sh) to run on the specified Macs.
