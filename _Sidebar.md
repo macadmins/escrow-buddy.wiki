@@ -9,5 +9,6 @@
     - [[Kandji]]
     - [[Workspace ONE]]
     - [[Intune]]
+    - [[Addigy]]
 - [[Development]]
 - [[Recovery]]
