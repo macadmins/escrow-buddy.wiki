@@ -116,10 +116,20 @@ To uninstall Escrow Buddy using Jamf, you can use a once-per-computer policy wit
 
 ### Relevant product issues
 
-⚠️ NOTE: As of September 2023, deployment and configuration of Escrow Buddy may be affected by the following Jamf product issue:
+------
+
+⚠️ NOTE:
+As of September 2023, Jamf below 11.0.0 deployment and configuration of Escrow Buddy may be affected by the following Jamf product issue:
 
 - **PI110992: FileVault Recovery Key switches from "Valid" to "Unknown" after an inventory update**
+------
 
+⚠️ NOTE:
+
+edit -:as of 10/17/23 for jamf 11.0.0 release notes PI110992 has be fixed
+
+https://learn.jamf.com/bundle/jamf-pro-release-notes-11.0.0/page/Resolved_Issues.html
+-------
 Be aware that this may result in Macs with valid escrowed keys being incorrectly regenerated and re-escrowed, if you use the `FileVault 2 Partition Encryption State` criterion in smart groups.
 
 ### Getting Escrow Buddy version
