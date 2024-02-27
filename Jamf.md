@@ -114,7 +114,7 @@ To uninstall Escrow Buddy using Jamf, you can use a once-per-computer policy wit
 
 ### Recommended version
 
-It is recommended to run Jamf Pro version 11.0 or higher due to a product issue (PI110992) affecting the accuracy of the `FileVault Recovery Key Validation` attribute in previous versions.
+It is recommended to run Jamf Pro version 11.0 or higher due to a product issue (PI110992) affecting the accuracy of the `FileVault 2 Individual Key Validation` attribute in previous versions.
 
 ### Getting Escrow Buddy version
 
