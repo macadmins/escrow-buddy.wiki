@@ -153,14 +153,14 @@ If your MDM doesn't have a local agent that it uses for running scripts and inst
 
 ### Does Escrow Buddy access the FileVault Recovery Key?
 
-No, Escrow Buddy does not need or seek access to the recovery key itself; that key is stored by fdesetup and retrieved during the response to the MDM SecurityInfo command, as mentioned [here](https://github.com/macadmins/escrow-buddy/wiki/FAQ#how-long-after-login-should-the-recovery-key-appear-in-my-mdm).
+No, Escrow Buddy does not need or seek access to the recovery key itself; that key is stored by `fdesetup` and retrieved during the response to the MDM `SecurityInfo` command, as mentioned [here](https://github.com/macadmins/escrow-buddy/wiki/FAQ#how-long-after-login-should-the-recovery-key-appear-in-my-mdm).
 
 ### Does Escrow Buddy store the user's password?
 
-Escrow Buddy is a [macOS authorization plugin](https://developer.apple.com/documentation/security/authorization_plug-ins), and all authorization plugins have the capability to access certain data within the authorization "environment." Some of these are documented in Apple's [Authorization Name Tags](https://developer.apple.com/documentation/security/authorization_services/authorization_name_tags) documentation.
-To validate the values that Escrow Buddy accesses, _you/your company_ should review the code in this repo.
-(Hint: look for the constants listed in Apple's Authorization Name Tags documentation and how they're used)
+Escrow Buddy sends the username and password provided at macOS login directly (and only) to the `fdesetup` command for purposes of generating a new personal recovery key. Escrow Buddy does **not** store these credentials or use them for anything other than authorizing that task.
+
+Importantly, all [macOS authorization plugins](https://developer.apple.com/documentation/security/authorization_plug-ins) including Escrow Buddy have the capability to access certain data within the authorization "environment." Some of these are documented in Apple's [Authorization Name Tags](https://developer.apple.com/documentation/security/authorization_services/authorization_name_tags) documentation, including `kAuthorizationEnvironmentUsername` and `kAuthorizationEnvironmentPassword`. **To fully validate the behavior of Escrow Buddy or any open source authorization plugin, you or your company should audit the source code.** (Hint: search for the constants listed in Apple's Authorization Name Tags documentation, then follow the variables they're assigned to.)
 
 ### Is Escrow Buddy signed and notarized?
 
-The PKG published on the releases page is signed and notarized.
+Yes, the installer package published on the GitHub [releases](https://github.com/macadmins/escrow-buddy/releases) page is signed and notarized by the `Mac Admins Open Source (T4SK8ZXCXG)` development team.
