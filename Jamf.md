@@ -11,7 +11,7 @@
     - [Policy: Reconfigure Escrow Buddy in authorization database](#policy-reconfigure-escrow-buddy-in-authorization-database)
 - [Removal](#removal)
 - [Other Jamf tips](#other-jamf-tips)
-    - [Relevant product issues](#relevant-product-issues)
+    - [Recommended version](#recommended-version)
     - [Getting Escrow Buddy version](#getting-escrow-buddy-version)
     - [Speeding up time between key generation and escrow](#speeding-up-time-between-key-generation-and-escrow)
     - [Detecting escrow recidivism](#detecting-escrow-recidivism)
@@ -35,8 +35,6 @@ This profile ensures all new FileVault keys are escrowed to Jamf at next invento
 ### Smart Group: Active Macs without a valid FileVault key
 
 This smart group dynamically collects Macs that need a new FileVault recovery key generated and escrowed.
-
-**NOTE**: See the [Relevant product issues](#relevant-product-issues) section for important information about the criteria below.
 
 - **Criteria**:
     - `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
@@ -114,23 +112,9 @@ To uninstall Escrow Buddy using Jamf, you can use a once-per-computer policy wit
 
 ## Other Jamf tips
 
-### Relevant product issues
+### Recommended version
 
-------
-
-⚠️ NOTE:
-As of September 2023, Jamf below 11.0.0 deployment and configuration of Escrow Buddy may be affected by the following Jamf product issue:
-
-- **PI110992: FileVault Recovery Key switches from "Valid" to "Unknown" after an inventory update**
-------
-
-⚠️ NOTE:
-
-edit -:as of 10/17/23 for jamf 11.0.0 release notes PI110992 has be fixed
-
-https://learn.jamf.com/bundle/jamf-pro-release-notes-11.0.0/page/Resolved_Issues.html
--------
-Be aware that this may result in Macs with valid escrowed keys being incorrectly regenerated and re-escrowed, if you use the `FileVault 2 Partition Encryption State` criterion in smart groups.
+It is recommended to run Jamf Pro version 11.0 or higher due to a product issue (PI110992) affecting the accuracy of the `FileVault Recovery Key Validation` attribute in previous versions.
 
 ### Getting Escrow Buddy version
 
@@ -157,9 +141,9 @@ echo "<result>$RESULT</result>"
 
 ### Detecting escrow recidivism
 
-Jamf users have reported that Macs that previously showed a "valid" FileVault recovery key can occasionally change to "invalid" or "unknown." This may be because of the [product issue detailed here](#relevant-product-issues). If you set up the [Configure Escrow Buddy to Regenerate FileVault key at next login](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) policy as shown above, with frequency set to Weekly, Jamf will take care of communicating to Escrow Buddy that a new key generation is needed at next login.
+Jamf Pro versions earlier than 11.0 had a product issue (PI110992) that caused Macs that previously showed a "valid" FileVault recovery key can occasionally change to "invalid" or "unknown." It is recommended to upgrade to Jamf Pro 11.0 or higher to resolve this.
 
-If additional metrics are desired, you can replace the one-line `defaults write` command shown above with this script in the [policy](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) payload:
+For other causes of recidivism, you can gather metrics on frequency and scope by replacing the one-line `defaults write` command shown above with this script in the [policy](#policy-configure-escrow-buddy-to-regenerate-filevault-key-at-next-login) payload:
 
 ```sh
 #!/bin/bash
@@ -187,8 +171,6 @@ For tracking progress towards successful escrow of your whole fleet's FileVault 
 
 #### Advanced computer search: Valid FileVault PRK Escrowed
 
-**NOTE**: See the [Relevant product issues](#relevant-product-issues) section for important information about the criteria below.
-
 - **Criteria**:
     - `[Managed]` &nbsp; `[is]` &nbsp; `[Managed]`
     - `[and]` &nbsp; `[Last Check-In]` &nbsp; `[less than x days ago]` &nbsp; `[30]`
@@ -197,8 +179,6 @@ For tracking progress towards successful escrow of your whole fleet's FileVault 
     - `[and]` &nbsp; `[FileVault 2 Individual Key Validation]` &nbsp; `[is]` &nbsp; `[Valid]`
 
 #### Advanced computer search: No valid FileVault PRK Escrowed
-
-**NOTE**: See the [Relevant product issues](#relevant-product-issues) section for important information about the criteria below.
 
 - **Criteria**:
     - `[Managed]` &nbsp; `[is]` &nbsp; `[Managed]`
