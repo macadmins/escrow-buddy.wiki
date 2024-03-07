@@ -40,7 +40,7 @@ This is a suggestion for a Criteria Group which will dynamically populate with a
 
 _At the time of writing, Mosyle Criteria Groups update only once every 24 hours._
 
-- Required Criteria - `Last Update Info` - Leave as default (i.e. `is/was on or after` `Now`)
+- Required Criteria - `Last Update Info` - Leave as default (i.e. `is/was on or after` `Now`) OR to populate immediately set `is/was on or after` to a date in the distant past like `01/01/2000`
 - Your Criteria - `FDE Personal Recovery Key` - `is not` - `Escrowed`
 
 There are other useful Criteria you may wish to use to achieve proper scoping.
