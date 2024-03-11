@@ -31,7 +31,7 @@ This profile ensures all new FileVault keys are escrowed to Mosyle at next MDM P
     - Check the box to "Escrow personal Recovery Key"
     - Enter an Escrow Location Description (i.e. "Mosyle")
 - Set your deferred enablement settings as desired
-    - Consider how this setting will interact with any Criteria Groups you configure. You may wish to set the "Maximum number of times FileVault can be skipped" to `-1` so that it is immediately forced upon the first reboot of the device.
+    - Consider how this setting will interact with any Criteria Groups you configure. You may wish to set the "Maximum number of times FileVault can be skipped" to `0` and enable `Ask at login` so that it is immediately forced upon the first reboot of the device.
 - Assign your profile as appropriate for your environment.
 
 ### Criteria Group: Devices with FileVault Enabled and No Key Escrowed
