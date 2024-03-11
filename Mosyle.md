@@ -78,7 +78,7 @@ There are other useful Criteria you may wish to use to achieve proper scoping.
 If you use `Installomator` and have it deployed locally to your devices, you can use this one liner to install Escrow Buddy:
 
 ```sh
-/usr/local/Installomator/Installomator escrowbuddy NOTIFY=silent INSTALL=force
+/usr/local/Installomator/Installomator.sh escrowbuddy NOTIFY=silent INSTALL=force
 ```
 
 Using `INSTALL=force` can help alleviate issues as described in the "Authorization database maintenance" section below.
