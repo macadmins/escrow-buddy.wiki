@@ -195,7 +195,7 @@ The following Python script would be deployed to your managed Macs at path `/usr
 #!/usr/local/munki/munki-python
 """Returns True if this Mac is configured for Escrow Buddy to generate a new
 FileVault recovery key at next login, False otherwise. This allows Munki to
-install Escrow Buddy only on Macs that have been identified by Jamf as needing
+install Escrow Buddy only on Macs that have been identified by MDM as needing
 a new recovery key escrowed."""
 
 import os
