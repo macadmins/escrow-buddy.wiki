@@ -193,52 +193,39 @@ The following Python script would be deployed to your managed Macs at path `/usr
 
 ```py
 #!/usr/local/munki/munki-python
+"""Returns True if this Mac is configured for Escrow Buddy to generate a new
+FileVault recovery key at next login, False otherwise. This allows Munki to
+install Escrow Buddy only on Macs that have been identified by Jamf as needing
+a new recovery key escrowed."""
 
 import os
 import plistlib
 
-from Foundation import CFPreferencesCopyAppValue
 
+def fact():
+    """Return our fact"""
 
-def main():
-    """Main process."""
+    # Path to Escrow Buddy preference plist
+    # NOTE: GenerateNewKey should never be set by an MDM profile
+    EB_PLIST = "/Library/Preferences/com.netflix.Escrow-Buddy.plist"
 
-    # Path to the Escrow Buddy preferences
-    eb_plist = "/Library/Preferences/com.netflix.Escrow-Buddy.plist"
+    # Set needed to False by default
+    needed = False
+    if os.path.exists(EB_PLIST):
+        try:
+            with open(EB_PLIST, "rb") as infile:
+                plist = plistlib.load(infile)
+            if plist.get("GenerateNewKey") is True:
+                needed = True
+        except plistlib.InvalidFileException:
+            print(f"ERROR: Error reading plist file: {EB_PLIST}")
 
-    # Path to the Munki ConditionalItems.plist
-    munki_bundle_id = "ManagedInstalls"
-    munki_pref_key = "ManagedInstallDir"
-    managedinstalldir = CFPreferencesCopyAppValue(munki_pref_key, munki_bundle_id)
-    cond_items_plist = os.path.join(managedinstalldir, "ConditionalItems.plist")
-
-    # Read the GenerateNewKey value from the Escrow Buddy prefs
-    value = None
-    if os.path.isfile(eb_plist):
-        with open(eb_plist, "rb") as infile:
-            eb_prefs = plistlib.load(infile)
-        value = eb_prefs.get("GenerateNewKey")
-    result = {"escrow_buddy_needed": value}
-
-    # Modify ConditionalItems.plist accordingly
-    if os.path.isfile(cond_items_plist):
-        # "ConditionalItems.plist" exists, so read it FIRST (existing_dict)
-        with open(cond_items_plist, "rb") as infile:
-            existing_dict = plistlib.load(infile)
-        # Create output_dict which joins new data generated in this script with existing data
-        output_dict = dict(existing_dict.items() + result.items())
-    else:
-        # "ConditionalItems.plist" does not exist,
-        # output only consists of data generated in this script
-        output_dict = result
-
-    # Write out data to "ConditionalItems.plist"
-    with open(cond_items_plist, "wb") as outfile:
-        plistlib.dump(output_dict, outfile)
+    return {"escrow_buddy_needed": needed}
 
 
 if __name__ == "__main__":
-    main()
+    # Debug/testing output when run directly
+    print(fact())
 ```
 
 After that conditional script is deployed, you can automatically install or remove Escrow Buddy dynamically on the eligible Macs using a manifest such as this:
