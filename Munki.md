@@ -146,7 +146,7 @@ To resolve this with Munki, you can use this [nopkg item](https://github.com/mun
     <key>installcheck_script</key>
     <string>#!/bin/bash
 exec 2&gt;/dev/null
-if /usr/bin/security authorizationdb read system.login.console | grep -q '<string>Escrow Buddy:Invoke,privileged</string>'; then
+if /usr/bin/security authorizationdb read system.login.console | grep -q '&lt;string&gt;Escrow Buddy:Invoke,privileged&lt;/string&gt;'; then
     echo "Escrow Buddy configuration OK."
     exit 1  # do not proceed with postinstall_script
 else
