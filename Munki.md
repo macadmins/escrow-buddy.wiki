@@ -13,6 +13,7 @@ Munki is not an MDM and cannot escrow FileVault keys. However, Munki is often us
 - [Other Munki tips](#other-munki-tips)
     - [Conditional item](#conditional-item)
     - [Icon](#icon)
+    - [Conditional installation and removal](#conditional-installation-and-removal)
 
 ## Deployment
 
@@ -263,3 +264,7 @@ After you deploy this manifest, it's a good idea to monitor the [Munki logs](htt
 ### Icon
 
 An 350px square icon has been provided [here](https://github.com/macadmins/escrow-buddy/blob/main/images/escrow_buddy_icon_350px.png), which you can copy to your Munki repo as `icons/Escrow Buddy.png` for use in Managed Software Center.
+
+### Conditional installation and removal
+
+See [this post](https://www.elliotjordan.com/posts/munki-escrow-buddy-condition/) for a workflow that allows Escrow Buddy to be installed on Macs that need it, and automatically removed from Macs that don't.
