@@ -30,7 +30,7 @@
 
         defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
 
-    It is recommended to have this script run dynamically on Macs that need it using your MDM's dynamic scoping feature. See the [[Examples]] page for examples.
+    It is recommended to have this command run dynamically on Macs that need it using your MDM's dynamic scoping feature. See the [[Examples]] page for examples.
 
 That's it! The next time a FileVault-authorized user logs in to the Mac, a new FileVault personal recovery key will be generated and escrowed to your MDM.
 
