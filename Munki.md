@@ -13,7 +13,6 @@ Munki is not an MDM and cannot escrow FileVault keys. However, Munki is often us
 - [Other Munki tips](#other-munki-tips)
     - [Conditional item](#conditional-item)
     - [Icon](#icon)
-    - [Conditional installation and removal](#conditional-installation-and-removal)
 
 ## Deployment
 
@@ -188,83 +187,8 @@ If you import Escrow Buddy into your Munki repo using an override of [this AutoP
 
 ### Conditional item
 
-One way to simplify the scoping of Escrow Buddy to Macs that need it is to use a [conditional item](https://github.com/munki/munki/wiki/Conditional-Items).
-
-The following Python script would be deployed to your managed Macs at path `/usr/local/munki/conditions/escrow_buddy_needed.py` and made executable.
-
-```py
-#!/usr/local/munki/munki-python
-"""Returns True if this Mac is configured for Escrow Buddy to generate a new
-FileVault recovery key at next login, False otherwise. This allows Munki to
-install Escrow Buddy only on Macs that have been identified by MDM as needing
-a new recovery key escrowed."""
-
-import os
-import plistlib
-
-
-def fact():
-    """Return our fact"""
-
-    # Path to Escrow Buddy preference plist
-    # NOTE: GenerateNewKey should never be set by an MDM profile
-    EB_PLIST = "/Library/Preferences/com.netflix.Escrow-Buddy.plist"
-
-    # Set needed to False by default
-    needed = False
-    if os.path.exists(EB_PLIST):
-        try:
-            with open(EB_PLIST, "rb") as infile:
-                plist = plistlib.load(infile)
-            if plist.get("GenerateNewKey") is True:
-                needed = True
-        except plistlib.InvalidFileException:
-            print(f"ERROR: Error reading plist file: {EB_PLIST}")
-
-    return {"escrow_buddy_needed": needed}
-
-
-if __name__ == "__main__":
-    # Debug/testing output when run directly
-    print(fact())
-```
-
-After that conditional script is deployed, you can automatically install or remove Escrow Buddy dynamically on the eligible Macs using a manifest such as this:
-
-```xml
-<?xml version="1.0" encoding="UTF-8"?>
-<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<plist version="1.0">
-<dict>
-    <key>conditional_items</key>
-    <array>
-        <dict>
-            <key>condition</key>
-            <string>escrow_buddy_needed == TRUE</string>
-            <key>managed_installs</key>
-            <array>
-                <string>Escrow Buddy</string>
-            </array>
-        </dict>
-        <dict>
-            <key>condition</key>
-            <string>escrow_buddy_needed != TRUE</string>
-            <key>managed_uninstalls</key>
-            <array>
-                <string>Escrow Buddy</string>
-            </array>
-        </dict>
-    </array>
-</dict>
-</plist>
-```
-
-After you deploy this manifest, it's a good idea to monitor the [Munki logs](https://github.com/munki/munki/wiki/Troubleshooting#logs) for a while to ensure no looping is occurring.
+One way to simplify the scoping of Escrow Buddy to Macs that need it is to use a [conditional item](https://github.com/munki/munki/wiki/Conditional-Items). See [this post](https://www.elliotjordan.com/posts/munki-escrow-buddy-condition/) for a workflow that uses a conditional item to install Escrow Buddy on Macs that need it, and automatically remove Escrow Buddy from Macs that don't.
 
 ### Icon
 
 An 350px square icon has been provided [here](https://github.com/macadmins/escrow-buddy/blob/main/images/escrow_buddy_icon_350px.png), which you can copy to your Munki repo as `icons/Escrow Buddy.png` for use in Managed Software Center.
-
-### Conditional installation and removal
-
-See [this post](https://www.elliotjordan.com/posts/munki-escrow-buddy-condition/) for a workflow that allows Escrow Buddy to be installed on Macs that need it, and automatically removed from Macs that don't.
