@@ -40,7 +40,7 @@ This is a suggestion for a Sensor which will help report on which devices do not
     #!/bin/bash
     FDE_STATUS=$(fdesetup status)
     ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
-    WS1_LOCATION="VMware AirWatch"
+    WS1_LOCATION="Workspace ONE UEM" # NOTE: This was "VMware AirWatch" in earlier versions of WS1
     PRK_LOCATION="/var/db/FileVaultPRK.dat"
     WS1_PRK_ISSUER="AwDiskEncryption"
 
