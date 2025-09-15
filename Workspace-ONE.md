@@ -53,7 +53,7 @@ This is a suggestion for a Sensor which will help report on which devices do not
     if [ -a "$ESCROW_PLIST" ]; then
         #verify key location is set correctly
         escrowLocation=$(defaults read "$ESCROW_PLIST" Location)
-        if [ "$escrowLocation" = "$WS1_LOCATION" ]; then
+        if [[ "${escrowLocation}" = "${WS1_LOCATION}" || "${escrowLocation}" = "VMware AirWatch" ]]; then
             #verify key has been generated
             prkIssuer=$(/usr/bin/openssl cms -cmsout -in "$PRK_LOCATION" -inform DER -noout -print | /usr/bin/grep "issuer:")
             if [[ "$prkIssuer" = *"$WS1_PRK_ISSUER"* ]]; then
