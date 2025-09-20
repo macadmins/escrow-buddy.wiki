@@ -88,7 +88,7 @@ exit 0
 #### Sensor Value Descriptions
 * FileVault if Off.
   * FileVault has not been enabled on the device. Ensure you have deployed the Disk Encryption profile. 
-* FileVault is On. Key Set to be Escrowed to: VMware AirWatch
+* FileVault is On. Key Set to be Escrowed to: Workspace ONE UEM
   * FileVault is enabled and key is being escrowed WS1 properly **(GOOD STATE)**
 * FileVault is On. KEY NOT ESCROWED
   * FileVault is enabled and key is not being escrowed WS1 properly
@@ -105,7 +105,7 @@ Latest Escrow Buddy package downloaded from [this page](https://github.com/macad
 
 #### Deploying pkg to Devices
 
-1. Once you have downloaded the pkg, parse the pkg using the VMware Admin Assistant
+1. Once you have downloaded the pkg, parse the pkg using the Workspace ONE Admin Assistant
 
 2. Upload the output (pkg and plist) to WS1 under Resources>Apps>Native
 
