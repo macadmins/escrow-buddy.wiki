@@ -36,8 +36,8 @@ This is a suggestion for a Sensor which will help report on which devices do not
   * Response Data Type: String
 * Save and assign as appropriate
   * Recommend setting Deployment Trigger to "Periodically"
-    ```sh
-    #!/bin/bash
+```sh
+#!/bin/bash
 FDE_STATUS=$(fdesetup status)
 ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
 WS1_LOCATION1="VMware AirWatch"
@@ -83,7 +83,7 @@ else
 fi
 
 exit 0
-    ```
+```
 
 #### Sensor Value Descriptions
 * FileVault if Off.
