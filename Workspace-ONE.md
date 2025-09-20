@@ -27,7 +27,7 @@ This profile ensures all new FileVault keys are escrowed to Workspace ONE at nex
 
 ### Sensor
 
-This is a suggestion for a Sensor which will help report on which devices do not have their key escrowed. If the device does not have the key escrowed it will request Escrow Buddy (if installed) to regenerate the key.
+This is a suggestion for a Sensor which will help report on which devices do not have their key escrowed. If the device does not have the key escrowed it will request Escrow Buddy (if installed) to regenerate the key. It has been updated to reflect changes from VMware to Omnissa naming. 
 
 * **Sensors > Add > macOS**
 * Configure the Sensor:
@@ -38,50 +38,51 @@ This is a suggestion for a Sensor which will help report on which devices do not
   * Recommend setting Deployment Trigger to "Periodically"
     ```sh
     #!/bin/bash
-    FDE_STATUS=$(fdesetup status)
-    ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
-    WS1_LOCATION="Workspace ONE UEM" # NOTE: This was "VMware AirWatch" in earlier versions of WS1
-    PRK_LOCATION="/var/db/FileVaultPRK.dat"
-    WS1_PRK_ISSUER="AwDiskEncryption"
+FDE_STATUS=$(fdesetup status)
+ESCROW_PLIST="/var/db/ConfigurationProfiles/Settings/com.apple.security.FDERecoveryKeyEscrow.plist"
+WS1_LOCATION1="VMware AirWatch"
+WS1_LOCATION2="Workspace ONE UEM"
+PRK_LOCATION="/var/db/FileVaultPRK.dat"
+WS1_PRK_ISSUER="AwDiskEncryption"
 
-    echo -n "$FDE_STATUS "
+echo -n "$FDE_STATUS "
 
-    if [ "FileVault is On." != "$FDE_STATUS" ]; then
-        exit 0
-    fi
+if [ "FileVault is On." != "$FDE_STATUS" ]; then
+    exit 0
+fi
 
-    if [ -a "$ESCROW_PLIST" ]; then
-        #verify key location is set correctly
-        escrowLocation=$(defaults read "$ESCROW_PLIST" Location)
-        if [[ "${escrowLocation}" = "${WS1_LOCATION}" || "${escrowLocation}" = "VMware AirWatch" ]]; then
-            #verify key has been generated
-            prkIssuer=$(/usr/bin/openssl cms -cmsout -in "$PRK_LOCATION" -inform DER -noout -print | /usr/bin/grep "issuer:")
-            if [[ "$prkIssuer" = *"$WS1_PRK_ISSUER"* ]]; then
-                #key is escrowed properly
-                echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
-            else
-                #key is not escrowed properly
-                echo "KEY NOT ESCROWED"
-
-                ## ENFORCES KEY REGENERATION VIA ESCROW BUDDY
-                #check if escrow buddy is installed
-                escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
-                if [ -d "$escrowBuddyBundle" ]; then
-                  #request escrow buddy to regenerate a new key upon next login
-                  defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
-                  echo "Escrow Buddy GenerateNewKey Flag Enabled"
-                fi
-            fi
+if [ -a "$ESCROW_PLIST" ]; then
+    #verify key location is set correctly
+    escrowLocation=$(defaults read "$ESCROW_PLIST" Location)
+    if [[ "$escrowLocation" == "$WS1_LOCATION1" || "$escrowLocation" == "$WS1_LOCATION2" ]]; then
+        #verify key has been generated
+        prkIssuer=$(/usr/bin/openssl cms -cmsout -in "$PRK_LOCATION" -inform DER -noout -print | /usr/bin/grep "issuer:")
+        if [[ "$prkIssuer" = *"$WS1_PRK_ISSUER"* ]]; then
+            #key is escrowed properly
+            echo "Key Set to be Escrowed to: $(defaults read "$ESCROW_PLIST" Location)"
         else
-            #key is using wrong location - WS1 profile not installed
-            echo "Key not set to escrow to WS1"
+            #key is not escrowed properly
+            echo "KEY NOT ESCROWED"
+
+            ## ENFORCES KEY REGENERATION VIA ESCROW BUDDY
+            #check if escrow buddy is installed
+            escrowBuddyBundle="/Library/Security/SecurityAgentPlugins/Escrow Buddy.bundle"
+            if [ -d "$escrowBuddyBundle" ]; then
+              #request escrow buddy to regenerate a new key upon next login
+              defaults write /Library/Preferences/com.netflix.Escrow-Buddy.plist GenerateNewKey -bool true
+              echo "Escrow Buddy GenerateNewKey Flag Enabled"
+            fi
         fi
     else
-        # FDERecoveryKeyEscrow profile key is missing
-        echo "FDERecoveryKeyEscrow Profile Not Installed"
+        #key is using wrong location - WS1 profile not installed
+        echo "Key not set to escrow to WS1"
     fi
+else
+    # FDERecoveryKeyEscrow profile key is missing
+    echo "FDERecoveryKeyEscrow Profile Not Installed"
+fi
 
-    exit 0
+exit 0
     ```
 
 #### Sensor Value Descriptions
