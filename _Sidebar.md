@@ -6,7 +6,7 @@
     - [[Jamf]]
     - [[Munki]]
     - [[Mosyle]]
-    - [[Kandji]]
+    - [[Iru (fka Kandji)]]
     - [[Workspace ONE]]
     - [[Intune]]
     - [[Addigy]]
