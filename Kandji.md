@@ -51,7 +51,8 @@ Some macOS updates and upgrades reset the authorization database to its default 
 
 To resolve this with Iru, you can use the following:
 
-**HELP WANTED**: If you're an Iru admin, please consider contributing to this section. The ideal solution would be an audit script that detects authdb status, and a remediation script that re-runs AuthDBSetup.sh if needed.
+> [!NOTE]
+> **HELP WANTED**: If you're an Iru admin, please consider contributing to this section. The ideal solution would be an audit script that detects authdb status, and a remediation script that re-runs AuthDBSetup.sh if needed.
 
 ## Removal
 
@@ -61,7 +62,8 @@ To uninstall Escrow Buddy using Iru, you can use a once-per-computer Library Ite
 
 ### Getting Escrow Buddy version
 
-**HELP WANTED**: If you're an Iru admin, please consider contributing to this section.
+> [!NOTE]
+> **HELP WANTED**: If you're an Iru admin, please consider contributing to this section.
 
 ### Speeding up time between key generation and escrow
 
@@ -69,8 +71,10 @@ To uninstall Escrow Buddy using Iru, you can use a once-per-computer Library Ite
 
 ### Detecting escrow recidivism
 
-**HELP WANTED**: If you're an Iru admin, please consider contributing to this section.
+> [!NOTE]
+> **HELP WANTED**: If you're an Iru admin, please consider contributing to this section.
 
 ### Tracking FileVault escrow metrics
 
-**HELP WANTED**: If you're an Iru admin, please consider contributing to this section.
+> [!NOTE]
+> **HELP WANTED**: If you're an Iru admin, please consider contributing to this section.
