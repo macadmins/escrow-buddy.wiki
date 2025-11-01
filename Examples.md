@@ -5,7 +5,7 @@ These pages are a collection of tips and instructions specific to common MDM ven
 - [[Jamf]]
 - [[Munki]]
 - [[Mosyle]]
-- [[Iru (fka Kandji)]]
+- [[Iru (fka Kandji)|Kandji]]
 - [[Workspace ONE]]
 - [[Intune]]
 - [[Addigy]]
