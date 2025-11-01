@@ -3,6 +3,7 @@
 - [Deployment](#deployment)
   - [Profile: Disk Encryption](#profile-disk-encryption)
   - [Sensor](#sensor)
+    - [Sensor Value Descriptions](#sensor-value-descriptions)
   - [Installing Escrow Buddy](#installing-escrow-buddy)
     - [Deploying pkg to Devices](#deploying-pkg-to-devices)
       - [Automated Authorization Database Maintenance](#automated-authorization-database-maintenance)
@@ -27,7 +28,7 @@ This profile ensures all new FileVault keys are escrowed to Workspace ONE at nex
 
 ### Sensor
 
-This is a suggestion for a Sensor which will help report on which devices do not have their key escrowed. If the device does not have the key escrowed it will request Escrow Buddy (if installed) to regenerate the key. It has been updated to reflect changes from VMware to Omnissa naming. 
+This is a suggestion for a Sensor which will help report on which devices do not have their key escrowed. If the device does not have the key escrowed it will request Escrow Buddy (if installed) to regenerate the key. It has been updated to reflect changes from VMware to Omnissa naming.
 
 * **Sensors > Add > macOS**
 * Configure the Sensor:
@@ -36,6 +37,7 @@ This is a suggestion for a Sensor which will help report on which devices do not
   * Response Data Type: String
 * Save and assign as appropriate
   * Recommend setting Deployment Trigger to "Periodically"
+
 ```sh
 #!/bin/bash
 FDE_STATUS=$(fdesetup status)
@@ -86,8 +88,9 @@ exit 0
 ```
 
 #### Sensor Value Descriptions
-* FileVault if Off.
-  * FileVault has not been enabled on the device. Ensure you have deployed the Disk Encryption profile. 
+
+* FileVault is Off.
+  * FileVault has not been enabled on the device. Ensure you have deployed the Disk Encryption profile.
 * FileVault is On. Key Set to be Escrowed to: Workspace ONE UEM
   * FileVault is enabled and key is being escrowed WS1 properly **(GOOD STATE)**
 * FileVault is On. KEY NOT ESCROWED
@@ -95,9 +98,9 @@ exit 0
 * FileVault is On. KEY NOT ESCROWED Escrow Buddy GenerateNewKey Flag Enabled
   * FileVault is enabled and key is being escrowed WS1 properly, but Escrow Buddy has been set to regenerate the key
 * FileVault is On. Key not set to escrow to WS1
-  * FileVault is enabled and key is being escrowed, but not to WS1. Perhaps a prior MDM if device has been migrated. Ensure you have configured the Disk Encryption profile properly. 
+  * FileVault is enabled and key is being escrowed, but not to WS1. Perhaps a prior MDM if device has been migrated. Ensure you have configured the Disk Encryption profile properly.
 * FileVault is On. FDERecoveryKeyEscrow Profile Not Installed
-  * FileVault is enabled, but no recovery key has been set to be escrowed. Ensure you have configured the Disk Encryption profile properly. 
+  * FileVault is enabled, but no recovery key has been set to be escrowed. Ensure you have configured the Disk Encryption profile properly.
 
 ### Installing Escrow Buddy
 
@@ -112,6 +115,7 @@ Latest Escrow Buddy package downloaded from [this page](https://github.com/macad
 3. Configure the following scripts:
 
   * Install Check Script
+
     ```sh
     #!/bin/bash
 
@@ -153,6 +157,7 @@ Latest Escrow Buddy package downloaded from [this page](https://github.com/macad
       exit 0
     fi
     ```
+
   * [Uninstall Script](https://github.com/macadmins/escrow-buddy/blob/main/scripts/uninstall.sh)
 
 4. Assign the app as appropriate for your environment with the following settings:
@@ -175,8 +180,10 @@ As the uninstall script is provided in the package deployment details of Workspa
 ### Using Freestyle Orchestrator
 
 If you have Freestyle Orchestrator enabled in your environment, consider using it to assign the app to devices:
+
 * Utilize the Sensor value "FileVault is On. KEY NOT ESCROWED" as the criteria for app install
 * In this method also remove the following lines from the Sensor script and add to the app's post install script:
+
   ```sh
   ## ENFORCES KEY REGENERATION VIA ESCROW BUDDY
   #check if escrow buddy is installed
